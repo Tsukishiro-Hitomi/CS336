@@ -43,10 +43,10 @@ for lr in [1, 1e1, 1e2, 1e3]:
 class AdamW(torch.optim.Optimizer):
     def __init__(self, 
                  params, 
-                 lr: float, 
-                 weight_decay: float,
-                 betas: tuple[float, float],
-                 eps: float,
+                 lr: float = 1e-3,
+                 weight_decay: float = 0.01,
+                 betas: tuple[float, float] = (0.9, 0.999),
+                 eps: float = 1e-8
                  ):
         defaults = {
             "lr": lr,
